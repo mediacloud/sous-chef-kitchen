@@ -12,3 +12,4 @@ Pipfile
 Pipfile.lock
 docker/deploy.log
 docker/docker-compose.yaml.*
+.idea/
