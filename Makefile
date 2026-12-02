@@ -7,7 +7,7 @@ VENVDIR=venv
 VENVBIN=$(VENVDIR)/bin
 VENVDONE=$(VENVDIR)/.done
 
-SOUS_CHEF_REF?=v3.0.5
+SOUS_CHEF_REF?=v4.0.0a1
 SOUS_CHEF_REPO?=https://github.com/mediacloud/sous-chef
 KITCHEN_PORT?=8000
 
