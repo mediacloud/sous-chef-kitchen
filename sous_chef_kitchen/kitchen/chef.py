@@ -284,15 +284,15 @@ async def get_system_status() -> SousChefKitchenSystemStatus:
         try:
             work_pool = await client.read_work_pool(PREFECT_WORK_POOL)
             status.prefect_work_pool_ready = work_pool.status == WorkPoolStatus.READY
+            workers = await client.read_workers_for_work_pool(
+                work_pool_name=PREFECT_WORK_POOL
+            )
+            status.prefect_workers_ready = any(
+                w.status == WorkerStatus.ONLINE for w in workers
+            )
         except ObjectNotFound:
             status.prefect_work_pool_ready = False
-
-        workers = await client.read_workers_for_work_pool(
-            work_pool_name=PREFECT_WORK_POOL
-        )
-        status.prefect_workers_ready = any(
-            w.status == WorkerStatus.ONLINE for w in workers
-        )
+            status.prefect_workers_ready = False
 
     return status
 
