@@ -3,6 +3,10 @@
 # to create development environment: `make`
 # to run pre-commit linting/formatting: `make lint`
 
+# for use creating venv, or passing to uv:
+# (see also pyproject.toml, Dockerfiles)
+PYTHON_VERS=3.13
+
 VENVDIR=venv
 VENVBIN=$(VENVDIR)/bin
 VENVDONE=$(VENVDIR)/.done
@@ -36,7 +40,7 @@ install $(VENVDONE): $(VENVDIR) Makefile pyproject.toml
 	touch $(VENVDONE)
 
 $(VENVDIR):
-	python3.13 -m venv $(VENVDIR)
+	python$(PYTHON_VERS) -m venv $(VENVDIR)
 
 ## update .pre-commit-config.yaml
 update:	$(VENVDONE)
