@@ -36,7 +36,7 @@ install $(VENVDONE): $(VENVDIR) Makefile pyproject.toml
 	touch $(VENVDONE)
 
 $(VENVDIR):
-	python3 -m venv $(VENVDIR)
+	python3.13 -m venv $(VENVDIR)
 
 ## update .pre-commit-config.yaml
 update:	$(VENVDONE)
