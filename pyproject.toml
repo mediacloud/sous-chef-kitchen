@@ -1,9 +1,9 @@
 [project]
 name = "sous-chef-kitchen"
-version = "2.5.1"
+version = "2.6.0"
 description = 'Job API around Prefect for driving Sous-Chef'
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 authors = [
     {name = "Paige Gulley", email = "nano3.14@gmail.com"},
 ]
@@ -22,48 +22,55 @@ build-backend = "setuptools.build_meta"
 # from requirements-client.txt; If you add/update here,
 client = [
     # CLI Client Requirements
-    "click ~= 8.2.0",
-    "requests",			# unpinned
-    "tabulate ~= 0.9.0",
+    "click == 8.2.*",
+    "requests",			# unpinned, let the dependencies that all use it sort it out
+    "tabulate == 0.9.*",
 
     # Web Client Requirements
-    "streamlit ~= 1.47.0",
-    "streamlit-modal ~= 0.1.0",
-    "streamlit-tags ~= 1.2.0",
+    "streamlit == 1.47.*",
+    "streamlit-modal == 0.1.*",
+    "streamlit-tags == 1.2.*",
 ]
 
 common = [
     # client & server requirements
-    "pydantic ~= 2.11.0",
-    "python-dotenv ~= 1.1.0",
+    "pydantic == 2.14.*",  # in sync with sous-chef
+    "python-dotenv == 1.2.*",  # in sync with sous-chef
 ]
 
 # for pre-commit, make requirements
 dev = [
     "mc-manage @ git+https://github.com/mediacloud/mc-manage@main",
-    "pip-tools >= 7.5.2",  # 7.5.2+ fixes compatibility with pip >= 25.3 (removes use_pep517 dependency)
-    "pre-commit ~= 4.2.0"
+    "pip-tools == 7.5.*",  # 7.5.2+ fixes compatibility with pip >= 25.3 (removes use_pep517 dependency)
+    "pre-commit == 4.2.*"
 ]
 
 # From requirements-server.txt, Used in Dockerfile
 server = [
     # Kitchen Requirements
-    "fastapi[standard]",
-    "mediacloud",
-    "prefect[github,docker]",
+    "fastapi[standard] == 0.165.*",
+    "mediacloud == 5.*",
+    # keep Prefect stack in sync with sous-chef and the docker images
+    "prefect[github,docker] == 3.9.*",
+    "prefect-aws == 0.7.*",
+    "prefect-email == 0.4.*",
 ]
 
 # used for requirements-flow.txt, in Dockerfile
 sous-chef = [
-    "sous-chef @ git+https://github.com/mediacloud/sous-chef@v3.10.1",
+    "sous-chef @ git+https://github.com/mediacloud/sous-chef@v4.0.0a1",
     # Pin torch explicitly to prevent TORCH_LIBRARY registration conflicts
     # when both transformers and spacy are loaded
     "torch>=2.0.0,<3.0.0",
+    # keep Prefect stack in sync with server extra and the docker images
+    "prefect == 3.9.*",
+    "prefect-aws == 0.7.*",
+    "prefect-email == 0.4.*",
 ]
 
 [tool.black]
 line-length = 88
-target-version = ['py310']
+target-version = ['py313']
 include = '\.pyi?$'
 
 [tool.isort]

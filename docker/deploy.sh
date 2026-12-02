@@ -264,7 +264,7 @@ NETWORK_NAME=$STACK_NAME
 #Interpolated and then built into the kitchen image
 PREFECT_FILE=$SCRIPT_DIR/prefect.yaml
 # Keep prefect server on official image.
-PREFECT_SERVER_IMAGE=prefecthq/prefect:3-latest
+PREFECT_SERVER_IMAGE=prefecthq/prefect:3.9-python3.13
 # calculate published port numbers using deployment-type bias:
 PREFECT_PORT_PUBLISHED=$(expr $PREFECT_PORT + $PORT_BIAS)
 PREFECT_URL=http://$PREFECT_SERVER:$PREFECT_PORT/api

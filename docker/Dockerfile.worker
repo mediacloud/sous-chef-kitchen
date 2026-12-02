@@ -1,4 +1,4 @@
-FROM prefecthq/prefect:3-latest
+FROM prefecthq/prefect:3.9-python3.13
 
 ENV APP=/app
 # Official image defaults PREFECT_HOME to /opt/prefect; Prefect 3 may chdir there
